@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@source not "../docs";
+@source not "../dist";
+
+:root {
+  /* Primary: BHL Logo Oak Canopy Greens (#1E7A20 / #145616 / #59B332) */
+  --cv-primary: #1E7A20;
+  --cv-primary-dark: #145616;
+  --cv-primary-ink: #145616;
+
+  /* Secondary: Harmonious Bark & Walnut Browns (#7C5333 / #A67B5B / #D4B48C) */
+  --cv-gold: #A67B5B;
+  --cv-gold-light: #D4B48C;
+  --cv-gold-ink: #5A3A22;
+  --cv-green: #1E7A20;
+  --cv-green-dark: #145616;
+  --cv-accent: #59B332;
+  --cv-accent-light: #E8F3E2;
+  --cv-gray: #6B6257;
+  --cv-sage: #59B332;
+  --cv-sage-soft: #E8F3E2;
+  --cv-light-green: #D4B48C;
+
+  /* Deep Espresso-Bark Dark Surfaces (balanced green + brown pairing) */
+  --cv-dark-surface: #18130E;
+  --cv-dark-card: #241C14;
+
+  /* Clean Warm Parchment Neutral Surfaces */
+  --cv-canvas: #F7F5F0;
+  --cv-surface: #FFFFFF;
+  --cv-border: #DDD5C7;
+  --cv-ink: #1B1712;
+  --cv-muted: #564B3E;
+}
+
+@theme {
+  --font-display: "Libre Baskerville", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cv-canvas);
+    color: var(--cv-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.wood-grain-band {
+  background-color: var(--cv-dark-surface);
+  background-image:
+    radial-gradient(ellipse at 14% 18%, rgba(89, 179, 50, 0.20) 0%, transparent 56%),
+    radial-gradient(ellipse at 86% 80%, rgba(166, 123, 91, 0.22) 0%, transparent 54%);
+}
+
+@keyframes voiceBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1B1712 !important;
+  }
+}
